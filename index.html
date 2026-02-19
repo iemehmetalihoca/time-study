@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zaman Etüdü – SHD / Rampa / Tır</title>
+  <style>
+    :root{
+      --bg:#f6f7f9;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --border:#e2e8f0;
+      --shadow: 0 10px 24px rgba(2,6,23,.10);
+      --radius:18px;
+      --btn:#0b5fff;
+      --btn2:#10b981;
+      --danger:#ef4444;
+      --warn:#f59e0b;
+      --ok:#16a34a;
+      --chip:#f1f5f9;
+      --chipText:#0f172a;
+      --chipActiveBg:#0b5fff;
+      --chipActiveText:#fff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .topbar{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .title h1{
+      font-size: 18px;
+      margin:0;
+      letter-spacing:.2px;
+    }
+    .title p{
+      margin:0;
+      color:var(--muted);
+      font-size: 12px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 12px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+    .card h2{
+      margin:0 0 10px 0;
+      font-size: 14px;
+      color:var(--muted);
+      font-weight: 700;
+      letter-spacing:.2px;
+      text-transform: uppercase;
+    }
+
+    .selector{
+      display:grid;
+      gap: 10px;
+    }
+    .row{
+      display:grid;
+      gap: 8px;
+    }
+    .row .label{
+      font-size: 13px;
+      color: var(--muted);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+    }
+    .pill{
+      font-weight:800;
+      color:var(--text);
+      background:var(--chip);
+      border:1px solid var(--border);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      white-space:nowrap;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+    }
+    button{
+      font-family: inherit;
+    }
+    .chip{
+      border:1px solid var(--border);
+      background:var(--chip);
+      color:var(--chipText);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 44px; /* mobil hızlı */
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .chip.active{
+      background: var(--chipActiveBg);
+      border-color: var(--chipActiveBg);
+      color: var(--chipActiveText);
+    }
+
+    .timerBox{
+      display:grid;
+      gap: 12px;
+    }
+    .timer{
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+    }
+    .timer .big{
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: .5px;
+    }
+    .timer .meta{
+      display:flex;
+      flex-direction:column;
+      gap: 4px;
+      align-items:flex-end;
+      text-align:right;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .actions{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px){
+      .actions{grid-template-columns: repeat(2, 1fr);}
+    }
+    .btn{
+      border:none;
+      border-radius: 16px;
+      padding: 12px 10px;
+      min-height: 48px;
+      font-weight: 900;
+      cursor:pointer;
+      box-shadow: 0 8px 18px rgba(2,6,23,.10);
+      color:white;
+    }
+    .btn.primary{background: var(--btn);}
+    .btn.good{background: var(--btn2);}
+    .btn.warn{background: var(--warn);}
+    .btn.danger{background: var(--danger);}
+    .btn:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      box-shadow:none;
+    }
+
+    .note{
+      width:100%;
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline:none;
+    }
+
+    .smallActions{
+      display:flex;
+      gap: 8px;
+      flex-wrap:wrap;
+    }
+    .mini{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-weight: 800;
+      cursor:pointer;
+    }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border:1px solid var(--border);
+      border-radius: 16px;
+      background:#fff;
+    }
+    thead th{
+      background:#0f2a5f;
+      color:#fff;
+      font-size: 12px;
+      text-align:left;
+      padding: 10px;
+      letter-spacing:.2px;
+    }
+    tbody td{
+      padding: 10px;
+      border-top:1px solid var(--border);
+      font-size: 13px;
+      vertical-align: top;
+    }
+    .muted{color:var(--muted)}
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:#f8fafc;
+      font-weight: 800;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .kpi{
+      display:flex;
+      gap: 8px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .rowBtns{
+      display:flex;
+      gap: 8px;
+      flex-wrap:wrap;
+    }
+    .rowBtn{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-weight: 900;
+      cursor:pointer;
+      min-height: 38px;
+    }
+    .rowBtn.danger{
+      border-color: #fecaca;
+      background:#fff5f5;
+      color:#b91c1c;
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      background: rgba(15,23,42,.92);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,.25);
+      display:none;
+      z-index: 50;
+      max-width: min(92vw, 640px);
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="title">
+        <h1>Zaman Etüdü – SHD / Rampa / Tır</h1>
+
+      </div>
+      <div class="kpi">
+        <span class="tag" id="kpiCount">0 kayıt</span>
+        <span class="tag" id="kpiAvg">Ort: - sn</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- SOL: Seçim + Timer -->
+      <div class="card">
+        <h2>Hızlı Ölçüm</h2>
+
+        <div class="selector">
+          <div class="row">
+            <div class="label">
+              <span>Rol</span>
+              <span class="pill" id="selRole">Seçilmedi</span>
+            </div>
+            <div class="chips" id="roleChips"></div>
+          </div>
+
+          <div class="row">
+            <div class="label">
+              <span>Kaynak lokasyon</span>
+              <span class="pill" id="selSource">Seçilmedi</span>
+            </div>
+            <div class="chips" id="sourceChips"></div>
+          </div>
+
+          <div class="row">
+            <div class="label">
+              <span>Hedef lokasyon</span>
+              <span class="pill" id="selTarget">Seçilmedi</span>
+            </div>
+            <div class="chips" id="targetChips"></div>
+          </div>
+
+          <div class="row">
+            <div class="label">
+              <span>Not (opsiyonel)</span>
+              <span class="muted">örn: kapı yoğun / palet sorunlu</span>
+            </div>
+            <input class="note" id="note" placeholder="Not..." />
+          </div>
+
+          <div class="timerBox">
+            <div class="timer">
+              <div>
+                <div class="muted" style="font-weight:800;font-size:12px;margin-bottom:4px;">Süre</div>
+                <div class="big" id="timeText">00:00.0</div>
+              </div>
+              <div class="meta">
+                <div id="statusText">Hazır</div>
+                <div class="muted" id="hintText">Rol + Kaynak + Hedef seç</div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn primary" id="btnStart">Başlat</button>
+              <button class="btn warn" id="btnStop" disabled>Durdur</button>
+              <button class="btn good" id="btnSave" disabled>Onayla</button>
+              <button class="btn danger" id="btnReset">Sil (Sıfırla)</button>
+            </div>
+
+            <div class="smallActions">
+              <button class="mini" id="btnExportCSV">CSV Dışa Aktar</button>
+              <button class="mini" id="btnBackupJSON">JSON Yedek</button>
+              <button class="mini" id="btnImportJSON">JSON İçe Al</button>
+              <button class="mini" id="btnClearAll" title="Tüm kayıtları siler">Tüm Kayıtları Sil</button>
+            </div>
+
+            <input type="file" id="jsonFile" accept="application/json" style="display:none;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SAĞ: Kayıt listesi -->
+      <div class="card">
+        <h2>Kayıtlar</h2>
+        <div class="muted" style="font-size:12px;margin:-6px 0 10px 0;">
+          En üstte son kayıt görünür. Satırdan “Sil” ile tek kaydı kaldırabilirsin.
+        </div>
+
+        <div style="overflow:auto; max-height: 70vh;">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarih/Saat</th>
+                <th>Rol</th>
+                <th>Kaynak → Hedef</th>
+                <th>Süre (sn)</th>
+                <th>Not</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // ---- SABİT SEÇENEKLER (senin tablodaki gibi) ----
+  const ROLES = [
+    'Transpaletçi-1 (Getir)',
+    'Forkliftçi',
+    'Transpaletçi-2 (Tır yükle)'
+  ];
+  const LOCS = ['SHD-1','SHD-2','SHD-3','SHD-4','Rampa','Tır İçi'];
+
+  // ---- STATE ----
+  const LS_KEY = 'zaman_etudu_records_v1';
+
+  let selectedRole = '';
+  let selectedSource = '';
+  let selectedTarget = '';
+
+  let running = false;
+  let startPerf = 0;
+  let elapsedMs = 0;
+  let rafId = null;
+
+  let records = loadRecords();
+
+  // ---- UI ----
+  const roleChips = document.getElementById('roleChips');
+  const sourceChips = document.getElementById('sourceChips');
+  const targetChips = document.getElementById('targetChips');
+
+  const selRole = document.getElementById('selRole');
+  const selSource = document.getElementById('selSource');
+  const selTarget = document.getElementById('selTarget');
+
+  const timeText = document.getElementById('timeText');
+  const statusText = document.getElementById('statusText');
+  const hintText = document.getElementById('hintText');
+
+  const btnStart = document.getElementById('btnStart');
+  const btnStop = document.getElementById('btnStop');
+  const btnSave = document.getElementById('btnSave');
+  const btnReset = document.getElementById('btnReset');
+
+  const noteEl = document.getElementById('note');
+
+  const rowsEl = document.getElementById('rows');
+  const kpiCount = document.getElementById('kpiCount');
+  const kpiAvg = document.getElementById('kpiAvg');
+
+  const btnExportCSV = document.getElementById('btnExportCSV');
+  const btnBackupJSON = document.getElementById('btnBackupJSON');
+  const btnImportJSON = document.getElementById('btnImportJSON');
+  const btnClearAll = document.getElementById('btnClearAll');
+  const jsonFile = document.getElementById('jsonFile');
+
+  const toastEl = document.getElementById('toast');
+
+  // ---- HELPERS ----
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.style.display = 'block';
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(() => toastEl.style.display = 'none', 2200);
+  }
+
+  function formatTime(ms){
+    const totalSec = ms / 1000;
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec - m*60;
+    const ss = Math.floor(s);
+    const tenths = Math.floor((s - ss) * 10);
+    return String(m).padStart(2,'0') + ':' + String(ss).padStart(2,'0') + '.' + tenths;
+  }
+
+  function nowISO(){
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2,'0');
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
+  function loadRecords(){
+    try{
+      const raw = localStorage.getItem(LS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    }catch(e){
+      return [];
+    }
+  }
+
+  function saveRecords(){
+    localStorage.setItem(LS_KEY, JSON.stringify(records));
+    renderTable();
+    renderKPI();
+  }
+
+  function avgSeconds(){
+    if(records.length === 0) return null;
+    const sum = records.reduce((a,r)=>a + (Number(r.seconds)||0), 0);
+    return sum / records.length;
+  }
+
+  function canStart(){
+    return !!selectedRole && !!selectedSource && !!selectedTarget && !running;
+  }
+  function canStop(){
+    return running || elapsedMs > 0; // durduyken de "Devam Et" aktif
+  }
+  function canSave(){
+    return !running && elapsedMs > 0 && !!selectedRole && !!selectedSource && !!selectedTarget;
+  }
+
+  function updateHeaderPills(){
+    selRole.textContent = selectedRole || 'Seçilmedi';
+    selSource.textContent = selectedSource || 'Seçilmedi';
+    selTarget.textContent = selectedTarget || 'Seçilmedi';
+  }
+
+  function updateButtons(){
+    btnStart.disabled = !canStart();
+    btnStop.disabled  = !canStop();
+    btnSave.disabled  = !canSave();
+
+    // Durdur/Devam Et yazısı
+    btnStop.textContent = running ? 'Durdur' : 'Devam Et';
+
+    if(running){
+      statusText.textContent = 'Çalışıyor…';
+      hintText.textContent = 'Durdur → Onayla';
+    }else{
+      statusText.textContent = elapsedMs > 0 ? 'Durduruldu' : 'Hazır';
+      hintText.textContent = (!selectedRole || !selectedSource || !selectedTarget)
+        ? 'Rol + Kaynak + Hedef seç'
+        : (elapsedMs > 0 ? 'Devam Et / Onayla / Sıfırla' : 'Başlat');
+    }
+  }
+
+  // ---- CHIP RENDER ----
+  function makeChip(label, onClick){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = label;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function renderChips(){
+    roleChips.innerHTML = '';
+    sourceChips.innerHTML = '';
+    targetChips.innerHTML = '';
+
+    ROLES.forEach(r=>{
+      const chip = makeChip(r, () => {
+        selectedRole = r;
+        highlightChips(roleChips, selectedRole);
+        updateHeaderPills();
+        updateButtons();
+      });
+      roleChips.appendChild(chip);
+    });
+
+    LOCS.forEach(l=>{
+      const chipS = makeChip(l, () => {
+        selectedSource = l;
+        highlightChips(sourceChips, selectedSource);
+        updateHeaderPills();
+        updateButtons();
+      });
+      sourceChips.appendChild(chipS);
+
+      const chipT = makeChip(l, () => {
+        selectedTarget = l;
+        highlightChips(targetChips, selectedTarget);
+        updateHeaderPills();
+        updateButtons();
+      });
+      targetChips.appendChild(chipT);
+    });
+
+    highlightChips(roleChips, selectedRole);
+    highlightChips(sourceChips, selectedSource);
+    highlightChips(targetChips, selectedTarget);
+  }
+
+  function highlightChips(container, activeLabel){
+    [...container.querySelectorAll('.chip')].forEach(btn=>{
+      btn.classList.toggle('active', btn.textContent === activeLabel);
+    });
+  }
+
+  // ---- TIMER ----
+  function tick(){
+    if(!running) return;
+    const now = performance.now();
+    elapsedMs = now - startPerf;
+    timeText.textContent = formatTime(elapsedMs);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  // Start (0'dan) / Resume (kaldığı yerden)
+  function start(){
+    if(!selectedRole || !selectedSource || !selectedTarget){
+      toast('Önce Rol + Kaynak + Hedef seç.');
+      return;
+    }
+
+    running = true;
+
+    // Resume: performans başlangıcını elapsedMs kadar geriye al
+    startPerf = performance.now() - elapsedMs;
+
+    updateButtons();
+    rafId = requestAnimationFrame(tick);
+
+    // mobilde ekran kapanmasın (destekleyen tarayıcılarda)
+    if (navigator.wakeLock && navigator.wakeLock.request) {
+      navigator.wakeLock.request('screen').catch(()=>{});
+    }
+  }
+
+  function stop(){
+    if(!running) return;
+    running = false;
+    if(rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    updateButtons();
+    toast('Durduruldu. Devam Et ile sürdür veya Onayla ile kaydet.');
+  }
+
+  function reset(){
+    if(running){
+      toast('Önce durdur.');
+      return;
+    }
+    elapsedMs = 0;
+    timeText.textContent = '00:00.0';
+    noteEl.value = '';
+    updateButtons();
+    toast('Sıfırlandı.');
+  }
+
+  function save(){
+    if(!canSave()){
+      toast('Kaydetmek için ölçümü durdur ve seçimleri kontrol et.');
+      return;
+    }
+    const seconds = Math.round((elapsedMs/1000) * 10) / 10; // 0.1 sn hassas
+    const rec = {
+      ts: nowISO(),
+      role: selectedRole,
+      source: selectedSource,
+      target: selectedTarget,
+      seconds,
+      note: (noteEl.value || '').trim()
+    };
+    records.unshift(rec);
+    saveRecords();
+
+    // hızlı tekrar: süre+not sıfırla (seçimler kalsın)
+    elapsedMs = 0;
+    timeText.textContent = '00:00.0';
+    noteEl.value = '';
+    updateButtons();
+    toast('Kaydedildi.');
+  }
+
+  // ---- TABLE ----
+  function renderTable(){
+    rowsEl.innerHTML = '';
+    records.forEach((r, idx)=>{
+      const tr = document.createElement('tr');
+
+      const tdTs = document.createElement('td');
+      tdTs.textContent = r.ts || '';
+      tr.appendChild(tdTs);
+
+      const tdRole = document.createElement('td');
+      tdRole.textContent = r.role || '';
+      tr.appendChild(tdRole);
+
+      const tdLoc = document.createElement('td');
+      tdLoc.textContent = `${r.source || ''} → ${r.target || ''}`;
+      tr.appendChild(tdLoc);
+
+      const tdSec = document.createElement('td');
+      tdSec.textContent = (r.seconds ?? '').toString();
+      tr.appendChild(tdSec);
+
+      const tdNote = document.createElement('td');
+      tdNote.textContent = r.note || '';
+      tr.appendChild(tdNote);
+
+      const tdAct = document.createElement('td');
+      const wrap = document.createElement('div');
+      wrap.className = 'rowBtns';
+
+      const bDel = document.createElement('button');
+      bDel.className = 'rowBtn danger';
+      bDel.textContent = 'Sil';
+      bDel.addEventListener('click', ()=>{
+        const ok = confirm('Bu kaydı silmek istediğine emin misin?');
+        if(!ok) return;
+        records.splice(idx,1);
+        saveRecords();
+        toast('Kayıt silindi.');
+      });
+
+      wrap.appendChild(bDel);
+      tdAct.appendChild(wrap);
+      tr.appendChild(tdAct);
+
+      rowsEl.appendChild(tr);
+    });
+  }
+
+  function renderKPI(){
+    kpiCount.textContent = `${records.length} kayıt`;
+    const a = avgSeconds();
+    kpiAvg.textContent = a == null ? 'Ort: - sn' : `Ort: ${Math.round(a*10)/10} sn`;
+  }
+
+  // ---- EXPORT / BACKUP ----
+  function downloadBlob(filename, content, mime){
+    const blob = new Blob([content], {type: mime});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportCSV(){
+    if(records.length === 0){
+      toast('Kayıt yok.');
+      return;
+    }
+    const headers = ['ts','role','source','target','seconds','note'];
+    const esc = (v) => {
+      const s = (v ?? '').toString().replaceAll('"','""');
+      return `"${s}"`;
+    };
+    const lines = [
+      headers.join(','),
+      ...records.map(r => headers.map(h => esc(r[h])).join(','))
+    ];
+    downloadBlob(`zaman_etudu_${Date.now()}.csv`, lines.join('\n'), 'text/csv;charset=utf-8');
+    toast('CSV indirildi.');
+  }
+
+  function backupJSON(){
+    downloadBlob(`zaman_etudu_backup_${Date.now()}.json`, JSON.stringify(records, null, 2), 'application/json');
+    toast('JSON yedek indirildi.');
+  }
+
+  function importJSON(){
+    jsonFile.value = '';
+    jsonFile.click();
+  }
+
+  jsonFile.addEventListener('change', async (e)=>{
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    try{
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if(!Array.isArray(data)) throw new Error('Geçersiz format');
+
+      const cleaned = data
+        .filter(x => x && typeof x === 'object')
+        .map(x => ({
+          ts: x.ts || nowISO(),
+          role: x.role || '',
+          source: x.source || '',
+          target: x.target || '',
+          seconds: Number(x.seconds) || 0,
+          note: (x.note || '').toString()
+        }));
+      records = cleaned;
+      saveRecords();
+      toast('JSON içe alındı.');
+    }catch(err){
+      toast('JSON okunamadı.');
+    }
+  });
+
+  function clearAll(){
+    if(records.length === 0){
+      toast('Zaten boş.');
+      return;
+    }
+    const ok = confirm('TÜM kayıtları silmek istediğine emin misin?');
+    if(!ok) return;
+    records = [];
+    saveRecords();
+    toast('Tüm kayıtlar silindi.');
+  }
+
+  // ---- EVENTS ----
+  btnStart.addEventListener('click', start);
+
+  // Toggle: çalışıyorsa durdur, durduysa devam et
+  btnStop.addEventListener('click', () => running ? stop() : start());
+
+  btnSave.addEventListener('click', save);
+  btnReset.addEventListener('click', reset);
+
+  btnExportCSV.addEventListener('click', exportCSV);
+  btnBackupJSON.addEventListener('click', backupJSON);
+  btnImportJSON.addEventListener('click', importJSON);
+  btnClearAll.addEventListener('click', clearAll);
+
+  // Hız için: Space = Başlat/Durdur, Enter = Onayla
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === ' '){
+      e.preventDefault();
+      running ? stop() : start();
+    }
+    if(e.key === 'Enter'){
+      if(!running) save();
+    }
+  });
+
+  // ---- INIT ----
+  renderChips();
+  updateHeaderPills();
+  renderTable();
+  renderKPI();
+  updateButtons();
+})();
+</script>
+</body>
+</html>
